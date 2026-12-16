@@ -1,0 +1,1 @@
+import {db,out,fail} from './shared.mjs';export async function handler(){try{const {data,error}=await db().from('products').select('id,title,author,kind,price_cents,cover_url').eq('published',true).eq('rights_confirmed',true);if(error)throw error;return out(data)}catch{return fail()}}
